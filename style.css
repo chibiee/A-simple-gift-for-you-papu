@@ -1,0 +1,300 @@
+/* =========================
+   GOOGLE FONT FALLBACK NOTE
+   (loaded in HTML head)
+   ========================= */
+
+/* RESET & GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Quicksand', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #f4e7d0;
+  color: #4b3828;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* =========================
+   BACKGROUND
+   ========================= */
+#bg {
+  position: fixed;
+  inset: 0;
+  background: url("images/cat.jpg") center/cover no-repeat fixed;
+  z-index: 0;
+  transition: filter 0.6s ease;
+}
+
+#bg.blur-bg {
+  filter: blur(3px);
+}
+
+/* =========================
+   SPARKLES
+   ========================= */
+.sparkle-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.6;
+  filter: drop-shadow(0 0 5px white);
+  animation: sparkleMove linear infinite;
+}
+
+@keyframes sparkleMove {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.2); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* =========================
+   ENVELOPE
+   ========================= */
+.envelope-container {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  perspective: 1000px;
+}
+
+.envelope {
+  position: relative;
+  width: 250px;
+  height: 150px;
+  background: #e6c9a8; /* light brown */
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 0 30px rgba(255,240,200,0.8);
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 125px solid transparent;
+  border-right: 125px solid transparent;
+  border-top: 75px solid #d3aa7b;
+  transform-origin: top center;
+  transition: transform 0.8s ease-in-out;
+  border-radius: 12px 12px 0 0;
+}
+
+.letter-preview {
+  position: absolute;
+  bottom: 14px;
+  width: 100%;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* =========================
+   LETTER CONTAINER
+   ========================= */
+#letter {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.6);
+  width: 90%;
+  max-width: 420px;
+  max-height: 82vh;
+  padding: 26px 22px;
+  background-color: #f2e0c8;
+  border-radius: 22px;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  overflow-y: auto;
+
+  /* stitched sides */
+  border-left: 2.5px dashed rgba(121,85,61,0.55);
+  border-right: 2.5px dashed rgba(121,85,61,0.55);
+
+  /* paper lines */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.04) 0px,
+    rgba(0,0,0,0.04) 1px,
+    transparent 1px,
+    transparent 30px
+  );
+
+  box-shadow:
+    0 14px 30px rgba(0,0,0,0.25),
+    inset 0 0 0 1px rgba(255,255,255,0.45);
+}
+
+#letter.show {
+  opacity: 1;
+  pointer-events: auto;
+  animation: bouncePop 0.8s forwards;
+}
+
+@keyframes bouncePop {
+  0% { transform: translate(-50%, -50%) scale(0.5); }
+  60% { transform: translate(-50%, -50%) scale(1.05); }
+  80% { transform: translate(-50%, -50%) scale(0.95); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes bounceClose {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  20% { transform: translate(-50%, -50%) scale(1.05); }
+  80% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+}
+
+/* =========================
+   LETTER CONTENT
+   ========================= */
+.letter .step {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 0.8s ease;
+}
+
+.letter .step.active {
+  display: flex;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+.from {
+  margin-top: 18px;
+  font-weight: 600;
+  font-style: italic;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   IMAGES & VIDEO
+   ========================= */
+.letter img,
+.letter .letter-video {
+  width: 92%;
+  max-width: 380px;
+  border-radius: 18px;
+  margin: 20px 0;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.letter img:hover,
+.letter .letter-video:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 28px rgba(255,240,200,0.6);
+}
+
+/* =========================
+   BUTTONS
+   ========================= */
+.nextBtn,
+#closeLetterBtnVideo {
+  margin-top: 18px;
+  padding: 10px 26px;
+  background: #c79a61;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.nextBtn:hover,
+#closeLetterBtnVideo:hover {
+  background: #b8854e;
+  transform: scale(1.05);
+}
+
+/* =========================
+   TOAST
+   ========================= */
+#toastContainer {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.toast {
+  background: rgba(245,230,210,0.95);
+  padding: 20px 25px;
+  border-radius: 18px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+/* =========================
+   MOBILE FIXES (MESSENGER SAFE)
+   ========================= */
+@media (max-width: 600px) {
+  .envelope {
+    width: 200px;
+    height: 120px;
+  }
+
+  .flap {
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-top: 60px solid #d3aa7b;
+  }
+
+  #letter {
+    max-width: 92%;
+    max-height: 75vh;
+    padding: 18px 14px;
+  }
+
+  p {
+    font-size: 0.95rem;
+  }
+
+  .toast {
+    font-size: 1.1rem;
+  }
+}

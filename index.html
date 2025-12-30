@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year, Papu 💌</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="bg"></div>
+<audio id="bgMusic" src="musics/Outro.mp3" loop></audio>
+
+<div class="sparkle-container"></div>
+
+<!-- ENVELOPE -->
+<div class="envelope-container" id="envelope">
+  <div class="envelope">
+    <div class="flap"></div>
+    <div class="letter-preview">
+      <p>To: Papu 📝</p>
+      <small>Tap to open</small>
+    </div>
+  </div>
+</div>
+
+<!-- LETTER -->
+<div class="letter-container" id="letter">
+  <div class="letter">
+
+    <!-- STEP 1 -->
+    <div class="step active">
+      <h1>Hi Papu!</h1>
+      <p>
+        Hi Papu 💙,<br>
+        Alam mo, habang ginagawa ko itong webpage letter na 'to, ramdam ko yung lahat ng support at guidance mo sa amin.<br>
+        Hindi lang bilang teacher, pero bilang mentor at tao na laging nandiyan para sa amin.<br><br>
+        Gusto ko lang simulan 'to sa isang simpleng thank you sa lahat ng memories at lessons na pinagsamahan natin.<br>
+        Sana sa bawat pahina, maramdaman mo kung gaano ka ka-special sa amin. 💙<br>
+      </p>
+      <button class="nextBtn">Next ➜</button>
+    </div>
+
+    <!-- MEMORY 1 -->
+    <div class="step">
+      <img src="images/papu5.jpg" alt="Memory 1">
+      <p>
+        Naalala mo nung poetry competition ko?<br>
+        Nandiyan ka, sumuporta, at niyakap mo pa ako<br>
+        Grabe, ramdam ko yung encouragement mo, hindi lang sa akin kundi sa buong class.<br><br>
+        Kahit most of the time stress ka sa amin sa classroom, sobra akong thankful sa pasensya mo at sa lahat ng fun moments na ginawa mo samin.<br><br>
+        Para sa akin, yun ang pinaka-greatest memory sa last year ko po sa Kaypian, kasi nandiyan ka, sumuporta at gumawa ng pinaka-memorable experiences. 💙<br>
+      </p>
+      <button class="nextBtn">Next ➜</button>
+    </div>
+
+    <!-- MEMORY 2 -->
+    <div class="step">
+      <img src="images/papu4.jpg" alt="Memory 2">
+      <p>
+        At yung field trip day, grabe, pinaka-masaya kasi<br>
+        Sama-sama tayo sa lahat ng lugar, lagi kaming nagpi-picture, lagi may tawa at kwentuhan <br>
+        Sobrang na-enjoy namin kasi nandiyan ka bilang advisor, ang saya talaga ng alaala na yon.<br>
+        Parang kahit simple lang, bawat moment memorable kasi kasama ka namin. 💙<br>
+      </p>
+      <button class="nextBtn">Next ➜</button>
+    </div>
+
+    <!-- MEMORY 3 -->
+    <div class="step">
+      <img src="images/papu6.jpg" alt="Memory 3">
+      <p>
+        At yung last weeks namin, kahit walang major events, lagi pa rin kaming nagpi-picture together.<br>
+        Tuwing pauwi, nagli-line up kami para mag-hug sa’yo isa-isa, sobrang saya at nagpaparamdam ng care mo.<br>
+        Papu, ikaw talaga ang best teacher at advisor na sumuporta sa amin, sobra akong grateful sa lahat ng effort at pasensya mo.<br>
+        Yung mga simpleng moments na yun, kahit konti lang, sobrang memorable at special para sa akin. 💙<br>
+      </p>
+      <button class="nextBtn">Next ➜</button>
+    </div>
+
+    <!-- FINAL MESSAGE -->
+    <div class="step">
+      <h1>Happy New Year, Papu!</h1>
+      <p>
+        Happy New Year, Papu! 💙<br>
+        Sana maging masaya, healthy, at puno ng blessings ang bagong taon mo.<br>
+        Salamat sa guidance at support mo sa amin, at sa pagiging inspirasyon namin sa lahat.<br>
+        Hindi lang lessons ang natutunan namin sa’yo, pati yung care at encouragement mo.<br>
+        Excited na ako sa mga susunod pang memories natin, at kahit simpleng araw lang, sobrang saya na kasama ka.<br>
+        Muli, maraming salamat, Papu! Sobrang appreciate namin lahat ng ginagawa mo para sa amin. 💙<br>
+      </p>
+      <span class="from">
+        — Sincerely,<br>
+        Nathan
+      </span>
+      <button class="nextBtn">Next ➜</button>
+    </div>
+
+    <!-- VIDEO STEP (FINAL CARD) -->
+    <div class="step">
+      <h1>Our Last Video Together :)</h1>
+      <video controls playsinline webkit-playsinline class="letter-video" src="videos/lastvideo.mp4"></video>
+      <button id="closeLetterBtnVideo">Close Letter</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
